@@ -1,0 +1,36 @@
+# Data and image grid
+syserr: 0.01
+fov_uas: 1000
+npix: 120
+# Add visI to also fit complex Stokes I visibilities.
+data_prod: [cphaseI, logcampI]
+
+# Neural field
+nposenc: [0, 0, 0]  # [time, x, y]
+depth: 3
+width: 64
+outshift: 10
+
+# Pre-train on the original multi-epoch example's blurred disk.
+initniter: 1000  # 0 skips pre-training
+init_learning_rate: 0.01
+init_params:
+  fwhm: 60  # disk diameter in microarcseconds
+  blur: 20  # Gaussian blur FWHM in microarcseconds
+  posx: -20  # pixel offset, rounded from -50 * 64 / 300
+  posy: 20   # pixel offset, rounded from +50 * 64 / 300
+
+# Training
+seed: 1
+niter: 10000
+learning_rate: 0.003  # used after pre-training
+backend: nufft  # nufft or direct
+
+# Batching
+epoch_batch_size: 2  # null processes all epochs together
+batch_size: 1024  # draws per product per epoch, null uses all valid rows
+# For different sizes per product, replace the scalar with a mapping.
+# batch_size: {cphaseI: 1024, logcampI: 512}
+
+# Final Stokes I PNGs. Relative paths start at the repository root.
+output_dir: .
